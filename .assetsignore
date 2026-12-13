@@ -1,5 +1,6 @@
 .git
 .assetsignore
 wrangler.jsonc
+say.js
 node_modules
 .wrangler
