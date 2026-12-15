@@ -6,6 +6,6 @@
 var x=null;try{x=JSON.parse(localStorage.getItem('limon-diag')||'null')}catch(e){}
 var b=document.getElementById('b');
 if(!x)b.textContent='Hələ məlumat yoxdur. Əvvəl oyunu aç, sonra bu səhifəyə qayıt.';
-else{var d=new Date(x.t0);b.textContent=(x.kadr?'✓ Oyun açıldı':'✗ Oyun açılmadı, ilişdiyi yer: '+x.son)+' · '+d.toLocaleTimeString()+(x.ik?' · ikondan':' · brauzerdən')}
+else{var d=new Date(x.t0),s=(x.kadr?'✓ Oyun açıldı':'✗ Oyun açılmadı, ilişdiyi yer: '+x.son)+' · '+d.toLocaleTimeString()+(x.ik?' · ikondan':' · brauzerdən');if(x.dur)s+='\n⚠ Bu açılışda '+x.dur+'-ci saniyədə şəkil dondu';if(x.evvel)s+='\n⚠ Əvvəlki açılış '+x.evvel.s+' saniyədən sonra dondu'+(x.evvel.dur?' (şəkil '+x.evvel.dur+'-ci saniyədə dayandı)':'')+(x.evvel.ik?' · ikonda':'');b.style.whiteSpace='pre-line';b.textContent=s}
 document.getElementById('p').textContent=JSON.stringify(x,null,1);
 </script></body></html>
